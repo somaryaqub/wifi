@@ -30,7 +30,7 @@ h1{margin:12px 0 0;font:500 56px/1.15 'Alegreya',serif}
 button,.btn{font:700 17px 'Alegreya Sans',system-ui;color:#FAFAF2;cursor:pointer;background:none;border:1px solid #EECBAF88;border-radius:26px;min-height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 16px;text-decoration:none;text-align:center}
 :focus-visible{outline:3px solid #EECBAF;outline-offset:2px}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:#EECBAF;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#stage{margin-bottom:8px;border-radius:16px;overflow:hidden;background:#173B2Bd9}
+#stage{border-radius:16px;overflow:hidden;background:#173B2Bd9}
 #card{width:100%;height:212px;border:0;border-radius:16px;flex-direction:column;gap:12px}
 #card .play{width:64px;height:64px;border-radius:50%;background:#FAFAF2;display:flex;align-items:center;justify-content:center}
 #card b{font:700 22px 'Alegreya',serif}
@@ -61,8 +61,9 @@ input,textarea,select{width:100%;font:400 17px 'Alegreya Sans',system-ui;padding
 button:disabled{cursor:default;color:#DCD9B8;border-color:#fafaf255;background:none}
 .status{margin:6px 0 0;color:#EECBAF;font-weight:700;text-align:center}
 .status:empty{display:none}
-#go{margin-top:auto}
-.langs{display:flex;justify-content:space-between}
+#lock{margin:-6px 0 8px;text-align:center;font-size:15px;color:#DCD9B8}
+#go{margin-bottom:8px}
+.langs{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between}
 .langs button{border:0;border-bottom:2px solid transparent;border-radius:0;min-height:44px;padding:4px 6px;font-size:15px;font-weight:400;color:#DCD9B8}
 .langs button[aria-pressed=true]{border-color:#E09964;color:#FAFAF2;font-weight:700}
 footer{text-align:center;font-size:14px;color:#DCD9B8}
@@ -81,6 +82,8 @@ footer a{color:#FAFAF2}
     <h1 data-t="hi"></h1>
     <p class="sub" data-t="sub"></p>
     <div id="stage"></div>
+    <p id="lock" data-t="locked"></p>
+    <button id="go" class="primary" hidden></button>
 
     <button id="b-msg" aria-expanded="false" aria-controls="p-msg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-t="msgTitle"></span></button>
     <form id="p-msg" class="panel" novalidate hidden>
@@ -110,7 +113,6 @@ footer a{color:#FAFAF2}
       <p class="status" role="status"></p>
     </form>
 
-    <button id="go" disabled></button>
     <nav class="langs" aria-label="Language"></nav>
     <footer><span data-t="help"></span> <a href="tel:+17809002777" dir="ltr">780.900.2777</a><br><span data-t="emergency"></span></footer>
   </div>
@@ -158,7 +160,7 @@ const t=k=>T[lang][k];
 const tag=k=>k==='prs'?'fa-AF':k;
 
 function unlock(){watched=true;label();}
-function label(){const g=$('#go');g.disabled=!watched||done;g.className=watched&&!done?'primary':'';g.textContent=done?t('done'):watched?t('go'):t('locked');}
+function label(){const g=$('#go');$('#lock').hidden=watched;g.hidden=!watched;g.disabled=done;g.className=done?'':'primary';g.textContent=done?t('done'):t('go');}
 
 function card(){
   clearInterval(timer);
