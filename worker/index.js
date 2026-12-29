@@ -4,7 +4,7 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === '/ack') {
-      return new Response('InstantOn.Acknowledge', {
+      return new Response('Aruba.InstantOn.Acknowledge', {
         headers: {
           'Content-Type': 'text/plain; charset=utf-8',
           'Cache-Control': 'no-store, no-transform',
