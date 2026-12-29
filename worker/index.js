@@ -12,13 +12,11 @@ export default {
           'Cache-Control': 'no-store'
         } });
       }
-      const q = url.searchParams.get('lang');
-      const lang = ['en', 'ar', 'so', 'prs'].includes(q) ? q : 'en';
       return new Response('InstantOn.Acknowledge', {
         headers: {
           'Content-Type': 'text/plain; charset=utf-8',
           'Cache-Control': 'no-store, no-transform',
-          'Refresh': '3; url=/connected/?lang=' + lang
+          'Refresh': '1; url=https://islamicfamily.ca/'
         }
       });
     }
