@@ -63,10 +63,11 @@ button:disabled{cursor:default;color:#DCD9B8;border-color:#fafaf255;background:n
 .status:empty{display:none}
 #lock{margin:-6px 0 8px;text-align:center;font-size:15px;color:#DCD9B8}
 #go{margin-bottom:8px}
-.langs{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between}
-.langs button{border:0;border-bottom:2px solid transparent;border-radius:0;min-height:44px;padding:4px 6px;font-size:15px;font-weight:400;color:#DCD9B8}
+.foot{position:sticky;bottom:0;margin-top:auto;padding:8px 0 4px;background:#275D43;z-index:2}
+.langs{display:grid;grid-template-columns:repeat(4,1fr)}
+.langs button{height:44px;white-space:nowrap;border:0;border-bottom:2px solid transparent;border-radius:0;min-height:44px;padding:4px 6px;font-size:15px;font-weight:400;color:#DCD9B8}
 .langs button[aria-pressed=true]{border-color:#E09964;color:#FAFAF2;font-weight:700}
-footer{text-align:center;font-size:14px;color:#DCD9B8}
+footer{min-height:66px;padding-top:6px;text-align:center;font-size:14px;color:#DCD9B8}
 footer a{color:#FAFAF2}
 [hidden]{display:none!important}
 @keyframes ripple{0%{opacity:0;transform:scale(.2)}15%{opacity:.13}100%{opacity:0;transform:scale(4.4)}}
@@ -86,16 +87,10 @@ footer a{color:#FAFAF2}
     <button id="go" class="primary" hidden></button>
 
     <button id="b-msg" aria-expanded="false" aria-controls="p-msg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-t="msgTitle"></span></button>
-    <form id="p-msg" class="panel" novalidate hidden>
-      <label for="kind" data-t="kind"></label>
-      <select id="kind" name="kind"><option value="request" data-t="kReq"></option><option value="message" data-t="kMsg"></option></select>
-      <label for="name" data-t="name"></label><input id="name" name="name" autocomplete="name" maxlength="100" dir="auto">
-      <label for="contact" data-t="contact"></label><input id="contact" name="contact" maxlength="120" dir="ltr">
-      <label for="msg" data-t="msg"></label><textarea id="msg" name="message" rows="4" maxlength="2000" dir="auto"></textarea>
+    <div id="p-msg" class="panel" hidden>
       <p class="note" data-t="privacy"></p>
-      <button class="primary" data-t="send"></button>
-      <p class="status" role="status"></p>
-    </form>
+      <iframe id="tally" width="100%" height="420" frameborder="0"></iframe>
+    </div>
 
     <div class="split">
       <button id="wa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.9A9 9 0 1 1 8 19.5L3 21z"/><path style="fill:#EECBAF;stroke:none" stroke="none" d="M8.8 7.6c.3-.3.9-.3 1.1.1l.9 2.1c.1.2 0 .4-.1.6l-.6.7c.7 1.4 1.8 2.4 3.2 3.1l.7-.8c.2-.2.4-.3.7-.1l1.9.9c.3.1.3.5.2.9-.3 1-1.4 1.7-2.5 1.5-3.3-.5-6.1-3.2-6.4-6.2 0-1.1.3-2.1.9-2.8z"/></svg><span><span data-t="updates"></span><small id="group"></small></span></button>
@@ -104,17 +99,13 @@ footer a{color:#FAFAF2}
     </div>
     <p class="status" id="waStatus" role="status"></p>
 
-    <button id="b-news" aria-expanded="false" aria-controls="p-news"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 01-2-2V5zM17 9h3v8a2 2 0 01-4 0M7.5 9h6M7.5 12.5h6M7.5 16h3"/></svg><span data-t="news"></span></button>
-    <form id="p-news" class="panel" novalidate hidden>
-      <input type="hidden" name="kind" value="newsletter">
-      <label for="email" data-t="email"></label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" dir="ltr">
-      <p class="note" data-t="newsNote"></p>
-      <button class="primary" data-t="subscribe"></button>
-      <p class="status" role="status"></p>
-    </form>
+    <button id="b-news"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 01-2-2V5zM17 9h3v8a2 2 0 01-4 0M7.5 9h6M7.5 12.5h6M7.5 16h3"/></svg><span data-t="news"></span></button>
+    <p class="status" id="newsStatus" role="status"></p>
 
-    <nav class="langs" aria-label="Language"></nav>
+    <div class="foot">
+    <nav class="langs" dir="ltr" aria-label="Language"></nav>
     <footer><span data-t="help"></span> <a href="tel:+17809002777" dir="ltr">780.900.2777</a><br><span data-t="emergency"></span></footer>
+    </div>
   </div>
 </main>
 <script src="config.js"></script>
@@ -142,10 +133,10 @@ tour:[['خوش آمدید','ما در خدمت همه جامعه هستیم. ه�
 };
 
 const X={
-en:{hi:'Welcome',sub:'Get to know us while you connect.',learn:'Learn about our services',watch:'Watch a short video',updates:'Get updates via WhatsApp',group:n=>n+' group',choose:'Choose a different language group',news:'Get our email newsletter',email:'Your email',newsNote:'We use your email only to send our newsletter. You can unsubscribe at any time.',subscribe:'Subscribe',subbed:'Thank you. You are on the list.',badEmail:'Please enter your email.',locked:'Wi-Fi opens after the video',newsOff:'Newsletter sign-up is coming soon.'},
-ar:{hi:'أهلاً وسهلاً',sub:'تعرفوا علينا أثناء الاتصال.',learn:'تعرفوا على خدماتنا',watch:'شاهدوا فيديو قصيراً',updates:'تلقوا المستجدات عبر واتساب',group:n=>'المجموعة: '+n,choose:'اختيار مجموعة بلغة أخرى',news:'اشتركوا في نشرتنا البريدية',email:'بريدكم الإلكتروني',newsNote:'نستخدم بريدكم فقط لإرسال النشرة. يمكنكم إلغاء الاشتراك في أي وقت.',subscribe:'اشتراك',subbed:'شكراً لكم. تم تسجيلكم.',badEmail:'يرجى كتابة بريدكم الإلكتروني.',locked:'يفتح الواي فاي بعد الفيديو',newsOff:'الاشتراك في النشرة متاح قريباً.'},
-so:{hi:'Soo dhawoow',sub:'Na baro inta aad ku xirmayso.',learn:'Baro adeegyadayada',watch:'Daawo muuqaal gaaban',updates:'Wararka ku hel WhatsApp',group:n=>'Kooxda: '+n,choose:'Dooro koox luqad kale',news:'Hel warsidaha iimaylka',email:'Iimaylkaaga',newsNote:'Iimaylkaaga waxaan u isticmaalnaa oo keliya warsidaha. Mar walba waad ka bixi kartaa.',subscribe:'Isqor',subbed:'Mahadsanid. Waad ku jirtaa liiska.',badEmail:'Fadlan geli iimaylkaaga.',locked:'Wi-Fi wuxuu furmayaa muuqaalka kadib',newsOff:'Isqorista warsidaha dhowaan ayay imaanaysaa.'},
-prs:{hi:'خوش آمدید',sub:'تا وصل شدن، با ما آشنا شوید.',learn:'با خدمات ما آشنا شوید',watch:'یک ویدیوی کوتاه ببینید',updates:'خبرها را از واتساپ دریافت کنید',group:n=>'گروپ: '+n,choose:'انتخاب گروپ به زبان دیگر',news:'خبرنامه ایمیلی ما را دریافت کنید',email:'ایمیل شما',newsNote:'ایمیل شما فقط برای فرستادن خبرنامه استفاده می‌شود. هر وقت خواستید می‌توانید لغو کنید.',subscribe:'ثبت نام',subbed:'تشکر. نام شما ثبت شد.',badEmail:'لطفاً ایمیل خود را بنویسید.',locked:'وای‌فای پس از ویدیو باز می‌شود',newsOff:'ثبت نام خبرنامه به زودی فعال می‌شود.'}};
+en:{hi:'Welcome',sub:'Get to know us while you connect.',learn:'Learn about our services',watch:'Watch a short video',updates:'Get updates via WhatsApp',group:n=>n+' channel',choose:'Choose a different language channel',soon:'The channel link is coming soon.',ln:'Name (optional)',lc:'Phone or email',lm:'Your message or request',lt:'Thank you. Our team will follow up.',news:'Get our email newsletter',email:'Your email',newsNote:'We use your email only to send our newsletter. You can unsubscribe at any time.',subscribe:'Subscribe',subbed:'Thank you. You are on the list.',badEmail:'Please enter your email.',locked:'Wi-Fi opens after the video',newsOff:'Newsletter sign-up is coming soon.'},
+ar:{hi:'أهلاً وسهلاً',sub:'تعرفوا علينا أثناء الاتصال.',learn:'تعرفوا على خدماتنا',watch:'شاهدوا فيديو قصيراً',updates:'تلقوا المستجدات عبر واتساب',group:n=>'القناة: '+n,choose:'اختيار قناة بلغة أخرى',soon:'رابط القناة سيتوفر قريباً.',ln:'الاسم (اختياري)',lc:'الهاتف أو البريد الإلكتروني',lm:'رسالتكم أو طلبكم',lt:'شكراً لكم. سيتواصل معكم فريقنا.',news:'اشتركوا في نشرتنا البريدية (English)',email:'بريدكم الإلكتروني',newsNote:'نستخدم بريدكم فقط لإرسال النشرة. يمكنكم إلغاء الاشتراك في أي وقت.',subscribe:'اشتراك',subbed:'شكراً لكم. تم تسجيلكم.',badEmail:'يرجى كتابة بريدكم الإلكتروني.',locked:'يفتح الواي فاي بعد الفيديو',newsOff:'الاشتراك في النشرة متاح قريباً.'},
+so:{hi:'Soo dhawoow',sub:'Na baro inta aad ku xirmayso.',learn:'Baro adeegyadayada',watch:'Daawo muuqaal gaaban',updates:'Wararka ku hel WhatsApp',group:n=>'Kanaalka: '+n,choose:'Dooro kanaal luqad kale',soon:'Xiriirka kanaalka dhowaan ayaa la keeni doonaa.',ln:'Magaca (ikhtiyaari)',lc:'Telefoon ama iimayl',lm:'Fariintaada ama codsigaaga',lt:'Mahadsanid. Kooxdayada ayaa kula soo xiriiri doonta.',news:'Hel warsidaha iimaylka (English)',email:'Iimaylkaaga',newsNote:'Iimaylkaaga waxaan u isticmaalnaa oo keliya warsidaha. Mar walba waad ka bixi kartaa.',subscribe:'Isqor',subbed:'Mahadsanid. Waad ku jirtaa liiska.',badEmail:'Fadlan geli iimaylkaaga.',locked:'Wi-Fi wuxuu furmayaa muuqaalka kadib',newsOff:'Isqorista warsidaha dhowaan ayay imaanaysaa.'},
+prs:{hi:'خوش آمدید',sub:'تا وصل شدن، با ما آشنا شوید.',learn:'با خدمات ما آشنا شوید',watch:'یک ویدیوی کوتاه ببینید',updates:'خبرها را از واتساپ دریافت کنید',group:n=>'کانال: '+n,choose:'انتخاب کانال به زبان دیگر',soon:'لینک کانال به زودی می‌آید.',ln:'نام (اختیاری)',lc:'تلفن یا ایمیل',lm:'پیام یا درخواست شما',lt:'تشکر. تیم ما با شما تماس می‌گیرد.',news:'خبرنامه ایمیلی ما را دریافت کنید (English)',email:'ایمیل شما',newsNote:'ایمیل شما فقط برای فرستادن خبرنامه استفاده می‌شود. هر وقت خواستید می‌توانید لغو کنید.',subscribe:'ثبت نام',subbed:'تشکر. نام شما ثبت شد.',badEmail:'لطفاً ایمیل خود را بنویسید.',locked:'وای‌فای پس از ویدیو باز می‌شود',newsOff:'ثبت نام خبرنامه به زودی فعال می‌شود.'}};
 for(const k in X)Object.assign(T[k],X[k]);
 function detect(){
   const q=new URLSearchParams(location.search).get('lang'); if(T[q])return q;
@@ -200,6 +191,7 @@ function apply(){
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   $('#pick').setAttribute('aria-label',t('choose'));
   groups();label();
+  if(!$('#p-msg').hidden)loadTally();
 }
 function groups(){
   const g=group||lang;
@@ -212,25 +204,29 @@ document.addEventListener('click',e=>{if(!e.target.closest('.split'))close();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 $('#wa').onclick=()=>{
   const u=(C.whatsapp||{})[group||lang]||'';
-  if(/^https:\/\/chat\.whatsapp\.com\//.test(u))location.href=u; else $('#waStatus').textContent=t('soon');
+  if(/^https:\/\/(share\.islamicfamily\.ca|chat\.whatsapp\.com|(www\.)?whatsapp\.com)\//.test(u))location.href=u; else $('#waStatus').textContent=t('soon');
 };
-for(const [b,p] of [['#b-msg','#p-msg'],['#b-news','#p-news']])$(b).onclick=()=>{const f=$(p);f.hidden=!f.hidden;$(b).setAttribute('aria-expanded',String(!f.hidden));};
-function wire(form,field,emptyKey,okKey,offKey){
-  form.onsubmit=async e=>{
-    e.preventDefault();
-    const s=form.querySelector('.status'), say=k=>s.textContent=t(k), f=$(field);
-    if(!f.value.trim()||!f.checkValidity())return say(emptyKey);
-    if(!C.formEndpoint)return say(offKey);
-    const btn=form.querySelector('button');btn.disabled=true;
-    try{
-      const r=await fetch(C.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),language:lang})});
-      if(!r.ok)throw 0; form.reset();say(okKey);
-    }catch(_){say('fail');}
-    btn.disabled=false;
-  };
+function loadTally(){
+  const q=new URLSearchParams({hideTitle:1,transparentBackground:1,dynamicHeight:1,lang,ln:t('ln'),lc:t('lc'),lm:t('lm'),lt:t('lt')});
+  const f=$('#tally'), src='https://tally.so/embed/'+C.tallyForm+'?'+q;
+  if(f.dataset.src===src)return;
+  f.dataset.src=src;f.src=src;f.title=t('msgTitle');
 }
-wire($('#p-msg'),'#msg','empty','sent','off');
-wire($('#p-news'),'#email','badEmail','subbed','newsOff');
+// Tally tells the page how tall the form is
+addEventListener('message',e=>{
+  if(e.origin!=='https://tally.so'||typeof e.data!=='string')return;
+  try{const m=JSON.parse(e.data),x=m.payload&&m.payload.height;if(/Height|Resize/i.test(m.event)&&x>100)$('#tally').height=x;}catch(_){}
+});
+$('#b-msg').onclick=()=>{const p=$('#p-msg');p.hidden=!p.hidden;$('#b-msg').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)loadTally();};
+$('#b-news').onclick=()=>{
+  if(!window.ml){
+    window.ml=function(){(window.ml.q=window.ml.q||[]).push(arguments);};
+    const s=document.createElement('script');s.async=true;s.src='https://assets.mailerlite.com/js/universal.js';
+    s.onerror=()=>{window.ml=null;s.remove();location.href='https://www.islamicfamily.ca/';};
+    document.head.append(s);window.ml('account',C.newsletter.account);
+  }
+  window.ml('show',C.newsletter.form,true);
+};
 Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.l=k;b.textContent=T[k].n;b.lang=tag(k);
   b.onclick=()=>{if(k===lang)return;lang=k;group=null;close();apply();card();};$('.langs').append(b);});
 $('#go').onclick=()=>{

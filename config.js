@@ -7,10 +7,17 @@ window.PORTAL_CONFIG = {
     so:  "videos/somali/services.mp4",
     prs: "videos/dari/services.mp4"
   },
-  // WhatsApp invite links (https://chat.whatsapp.com/...)
-  whatsapp: { en: "", ar: "", so: "", prs: "" },
-  // Where messages and newsletter sign-ups are sent (a form service URL)
-  formEndpoint: "",
+  // WhatsApp channel links. Change where they point on share.islamicfamily.ca
+  whatsapp: {
+    en:  "https://share.islamicfamily.ca/whatsapp",
+    ar:  "https://share.islamicfamily.ca/arabic-whatsapp",
+    so:  "https://share.islamicfamily.ca/somali-whatsapp",
+    prs: ""
+  },
+  // Messages: Tally form that emails info@islamicfamily.ca
+  tallyForm: "jeLPG9",
+  // Newsletter: the same MailerLite sign-up form as islamicfamily.ca
+  newsletter: { account: "714092", form: "sYcDVo" },
   // Router sign-in address, if the Wi-Fi equipment provides one
   grantUrl: ""
 };
