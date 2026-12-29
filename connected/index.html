@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IslamicFamily Wi-Fi</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;background:#275D43;color:#FAFAF2;font-family:system-ui,sans-serif}
+h1{margin:0;font-size:1.8rem}p{margin:0}a{color:#FAFAF2}
+</style>
+</head>
+<body>
+<h1 id="h">You are all set</h1>
+<p><a id="more" href="https://wifi.islamicfamily.ca/">IslamicFamily</a></p>
+<!-- HPE Instant On reads this text over plain http to open internet access -->
+<p hidden>Aruba.InstantOn.Acknowledge</p>
+<script>
+var T={ar:'أصبح كل شيء جاهزاً',so:'Wax walba waa diyaar',prs:'همه چیز آماده است'};
+var l=new URLSearchParams(location.search).get('lang');
+if(T[l]){document.getElementById('h').textContent=T[l];document.documentElement.lang=l==='prs'?'fa-AF':l;if(l!=='so')document.documentElement.dir='rtl';}
+if(l)document.getElementById('more').href+='?lang='+encodeURIComponent(l);
+</script>
+</body>
+</html>
