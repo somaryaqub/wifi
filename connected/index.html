@@ -15,6 +15,8 @@ h1{margin:0;font-size:1.8rem}p{margin:0}a{color:#FAFAF2}
 <!-- HPE Instant On reads this text over plain http to open internet access -->
 <p hidden>Aruba.InstantOn.Acknowledge</p>
 <script>
+// Fetch the uncompressed acknowledgement files so the access point can read the text
+['ack.jpg','ack.bin'].forEach(function(f){fetch(f+'?t='+Date.now(),{cache:'no-store'}).catch(function(){});});
 var T={ar:'أصبح كل شيء جاهزاً',so:'Wax walba waa diyaar',prs:'همه چیز آماده است'};
 var l=new URLSearchParams(location.search).get('lang');
 if(T[l]){document.getElementById('h').textContent=T[l];document.documentElement.lang=l==='prs'?'fa-AF':l;if(l!=='so')document.documentElement.dir='rtl';}
