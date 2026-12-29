@@ -1,6 +1,0 @@
-{
-  "name": "wifi-portal-http",
-  "main": "index.js",
-  "compatibility_date": "2026-12-01",
-  "routes": [{ "pattern": "wifi.islamicfamily.ca/*", "zone_name": "islamicfamily.ca" }]
-}
