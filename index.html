@@ -249,7 +249,13 @@ Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='butt
   b.onclick=()=>{if(k===lang)return;lang=k;group=null;close();apply();card();};$('.langs').append(b);});
 $('#go').onclick=()=>{
   if(C.grantUrl){const u=new URL(C.grantUrl,location.href);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));location.href=u.href;return;}
-  location.href='http://wifi.islamicfamily.ca/ack?lang='+lang+'&t='+Date.now();
+  // Keep whatever the access point added to the address, and request the acknowledgement.
+  const q=new URLSearchParams(location.search);q.set('lang',lang);q.set('t',Date.now());
+  if(location.protocol!=='http:'){location.href='http://wifi.islamicfamily.ca/ack?'+q;return;}
+  $('#go').disabled=true;
+  let left=false;const leave=()=>{if(!left){left=true;location.href='https://islamicfamily.ca/';}};
+  fetch('/ack?'+q,{cache:'no-store'}).then(r=>r.text()).then(()=>setTimeout(leave,1500),()=>{location.href='http://wifi.islamicfamily.ca/ack?'+q;});
+  setTimeout(leave,8000);
 };
 apply();card();label();
 })();
