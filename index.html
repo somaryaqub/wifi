@@ -73,7 +73,7 @@ footer a{color:#FAFAF2}
 @keyframes ripple{0%{opacity:0;transform:scale(.2)}15%{opacity:.13}100%{opacity:0;transform:scale(4.4)}}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){*,#water path{animation:none!important}}
-#tally,#tally-news{display:block;border:0;background:transparent}
+#tally{display:block;border:0;background:transparent}
 iframe{color-scheme:light}
 </style>
 </head>
@@ -102,10 +102,13 @@ iframe{color-scheme:light}
     <p class="status" id="waStatus" role="status"></p>
 
     <button id="b-news" aria-expanded="false" aria-controls="p-news"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 01-2-2V5zM17 9h3v8a2 2 0 01-4 0M7.5 9h6M7.5 12.5h6M7.5 16h3"/></svg><span data-t="news"></span></button>
-    <div id="p-news" class="panel" hidden>
+    <form id="p-news" class="panel" novalidate hidden>
+      <label for="email" data-t="le"></label>
+      <input id="email" type="email" autocomplete="email" maxlength="160" dir="ltr" required>
+      <button class="primary" data-t="subscribe"></button>
       <p class="note" data-t="consent"></p>
-      <iframe id="tally-news" title="Email" width="100%" height="180" frameborder="0"></iframe>
-    </div>
+      <p class="status" role="status"></p>
+    </form>
 
     <div class="foot">
     <nav class="langs" dir="ltr" aria-label="Language"></nav>
@@ -113,7 +116,7 @@ iframe{color-scheme:light}
     </div>
   </div>
 </main>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 (()=>{
 const C=window.PORTAL_CONFIG||{};
@@ -138,10 +141,10 @@ tour:[['خوش آمدید','ما در خدمت همه جامعه هستیم. ه�
 };
 
 const X={
-en:{hi:'Welcome',sub:'Get to know us while you connect.',learn:'Learn about our services',watch:'Watch a short video',updates:'Get updates via WhatsApp',group:n=>n+' channel',choose:'Choose a different language channel',soon:'The channel link is coming soon.',ln:'Name (optional)',le:'Your email',consent:'By signing up you agree to receive email updates from IslamicFamily. You can unsubscribe anytime. Our newsletter is in English.',lc:'Phone or email',lm:'Your message or request',lt:'Thank you. Our team will follow up.',news:'Get our email newsletter',email:'Your email',newsNote:'We use your email only to send our newsletter. You can unsubscribe at any time.',subscribe:'Subscribe',subbed:'Thank you. You are on the list.',badEmail:'Please enter your email.',locked:'Wi-Fi opens after the video',newsOff:'Newsletter sign-up is coming soon.'},
-ar:{hi:'أهلاً وسهلاً',sub:'تعرفوا علينا أثناء الاتصال.',learn:'تعرفوا على خدماتنا',watch:'شاهدوا فيديو قصيراً',updates:'تلقوا المستجدات عبر واتساب',group:n=>'القناة: '+n,choose:'اختيار قناة بلغة أخرى',soon:'رابط القناة سيتوفر قريباً.',ln:'الاسم (اختياري)',le:'بريدكم الإلكتروني',consent:'بالتسجيل توافقون على تلقي رسائل من IslamicFamily. يمكنكم إلغاء الاشتراك في أي وقت. النشرة باللغة الإنجليزية.',lc:'الهاتف أو البريد الإلكتروني',lm:'رسالتكم أو طلبكم',lt:'شكراً لكم. سيتواصل معكم فريقنا.',news:'اشتركوا في نشرتنا البريدية (English)',email:'بريدكم الإلكتروني',newsNote:'نستخدم بريدكم فقط لإرسال النشرة. يمكنكم إلغاء الاشتراك في أي وقت.',subscribe:'اشتراك',subbed:'شكراً لكم. تم تسجيلكم.',badEmail:'يرجى كتابة بريدكم الإلكتروني.',locked:'يفتح الواي فاي بعد الفيديو',newsOff:'الاشتراك في النشرة متاح قريباً.'},
-so:{hi:'Soo dhawoow',sub:'Na baro inta aad ku xirmayso.',learn:'Baro adeegyadayada',watch:'Daawo muuqaal gaaban',updates:'Wararka ku hel WhatsApp',group:n=>'Kanaalka: '+n,choose:'Dooro kanaal luqad kale',soon:'Xiriirka kanaalka dhowaan ayaa la keeni doonaa.',ln:'Magaca (ikhtiyaari)',le:'Iimaylkaaga',consent:'Markaad iska diiwaangeliso waxaad ogolaatay inaad IslamicFamily ka hesho iimayllo. Mar kasta waad ka bixi kartaa. Warsidaha waa Ingiriisi.',lc:'Telefoon ama iimayl',lm:'Fariintaada ama codsigaaga',lt:'Mahadsanid. Kooxdayada ayaa kula soo xiriiri doonta.',news:'Hel warsidaha iimaylka (English)',email:'Iimaylkaaga',newsNote:'Iimaylkaaga waxaan u isticmaalnaa oo keliya warsidaha. Mar walba waad ka bixi kartaa.',subscribe:'Isqor',subbed:'Mahadsanid. Waad ku jirtaa liiska.',badEmail:'Fadlan geli iimaylkaaga.',locked:'Wi-Fi wuxuu furmayaa muuqaalka kadib',newsOff:'Isqorista warsidaha dhowaan ayay imaanaysaa.'},
-prs:{hi:'خوش آمدید',sub:'تا وصل شدن، با ما آشنا شوید.',learn:'با خدمات ما آشنا شوید',watch:'یک ویدیوی کوتاه ببینید',updates:'خبرها را از واتساپ دریافت کنید',group:n=>'کانال: '+n,choose:'انتخاب کانال به زبان دیگر',soon:'لینک کانال به زودی می‌آید.',ln:'نام (اختیاری)',le:'ایمیل شما',consent:'با ثبت‌نام، موافقت می‌کنید که از IslamicFamily ایمیل دریافت کنید. هر وقت بخواهید می‌توانید لغو کنید. خبرنامه به انگلیسی است.',lc:'تلفن یا ایمیل',lm:'پیام یا درخواست شما',lt:'تشکر. تیم ما با شما تماس می‌گیرد.',news:'خبرنامه ایمیلی ما را دریافت کنید (English)',email:'ایمیل شما',newsNote:'ایمیل شما فقط برای فرستادن خبرنامه استفاده می‌شود. هر وقت خواستید می‌توانید لغو کنید.',subscribe:'ثبت نام',subbed:'تشکر. نام شما ثبت شد.',badEmail:'لطفاً ایمیل خود را بنویسید.',locked:'وای‌فای پس از ویدیو باز می‌شود',newsOff:'ثبت نام خبرنامه به زودی فعال می‌شود.'}};
+en:{hi:'Welcome',sub:'Get to know us while you connect.',learn:'Learn about our services',watch:'Watch a short video',updates:'Get updates via WhatsApp',group:n=>n+' channel',choose:'Choose a different language channel',soon:'The channel link is coming soon.',ln:'Name (optional)',le:'Your email',consent:'By signing up you agree to receive email updates from IslamicFamily. You can unsubscribe anytime. Our newsletter is in English.',lc:'Phone or email',lm:'Your message or request',lt:'Thank you. Our team will follow up.',news:'Get our email newsletter',email:'Your email',newsNote:'We use your email only to send our newsletter. You can unsubscribe at any time.',subscribe:'Subscribe',subbed:'Thank you. Check your email to confirm.',badEmail:'Please enter your email.',locked:'Wi-Fi opens after the video',newsOff:'Newsletter sign-up is coming soon.'},
+ar:{hi:'أهلاً وسهلاً',sub:'تعرفوا علينا أثناء الاتصال.',learn:'تعرفوا على خدماتنا',watch:'شاهدوا فيديو قصيراً',updates:'تلقوا المستجدات عبر واتساب',group:n=>'القناة: '+n,choose:'اختيار قناة بلغة أخرى',soon:'رابط القناة سيتوفر قريباً.',ln:'الاسم (اختياري)',le:'بريدكم الإلكتروني',consent:'بالتسجيل توافقون على تلقي رسائل من IslamicFamily. يمكنكم إلغاء الاشتراك في أي وقت. النشرة باللغة الإنجليزية.',lc:'الهاتف أو البريد الإلكتروني',lm:'رسالتكم أو طلبكم',lt:'شكراً لكم. سيتواصل معكم فريقنا.',news:'اشتركوا في نشرتنا البريدية (English)',email:'بريدكم الإلكتروني',newsNote:'نستخدم بريدكم فقط لإرسال النشرة. يمكنكم إلغاء الاشتراك في أي وقت.',subscribe:'اشتراك',subbed:'شكراً لكم. يرجى تأكيد الاشتراك من رسالة وصلت إلى بريدكم.',badEmail:'يرجى كتابة بريدكم الإلكتروني.',locked:'يفتح الواي فاي بعد الفيديو',newsOff:'الاشتراك في النشرة متاح قريباً.'},
+so:{hi:'Soo dhawoow',sub:'Na baro inta aad ku xirmayso.',learn:'Baro adeegyadayada',watch:'Daawo muuqaal gaaban',updates:'Wararka ku hel WhatsApp',group:n=>'Kanaalka: '+n,choose:'Dooro kanaal luqad kale',soon:'Xiriirka kanaalka dhowaan ayaa la keeni doonaa.',ln:'Magaca (ikhtiyaari)',le:'Iimaylkaaga',consent:'Markaad iska diiwaangeliso waxaad ogolaatay inaad IslamicFamily ka hesho iimayllo. Mar kasta waad ka bixi kartaa. Warsidaha waa Ingiriisi.',lc:'Telefoon ama iimayl',lm:'Fariintaada ama codsigaaga',lt:'Mahadsanid. Kooxdayada ayaa kula soo xiriiri doonta.',news:'Hel warsidaha iimaylka (English)',email:'Iimaylkaaga',newsNote:'Iimaylkaaga waxaan u isticmaalnaa oo keliya warsidaha. Mar walba waad ka bixi kartaa.',subscribe:'Isqor',subbed:'Mahadsanid. Fadlan iimaylkaaga ka xaqiiji.',badEmail:'Fadlan geli iimaylkaaga.',locked:'Wi-Fi wuxuu furmayaa muuqaalka kadib',newsOff:'Isqorista warsidaha dhowaan ayay imaanaysaa.'},
+prs:{hi:'خوش آمدید',sub:'تا وصل شدن، با ما آشنا شوید.',learn:'با خدمات ما آشنا شوید',watch:'یک ویدیوی کوتاه ببینید',updates:'خبرها را از واتساپ دریافت کنید',group:n=>'کانال: '+n,choose:'انتخاب کانال به زبان دیگر',soon:'لینک کانال به زودی می‌آید.',ln:'نام (اختیاری)',le:'ایمیل شما',consent:'با ثبت‌نام، موافقت می‌کنید که از IslamicFamily ایمیل دریافت کنید. هر وقت بخواهید می‌توانید لغو کنید. خبرنامه به انگلیسی است.',lc:'تلفن یا ایمیل',lm:'پیام یا درخواست شما',lt:'تشکر. تیم ما با شما تماس می‌گیرد.',news:'خبرنامه ایمیلی ما را دریافت کنید (English)',email:'ایمیل شما',newsNote:'ایمیل شما فقط برای فرستادن خبرنامه استفاده می‌شود. هر وقت خواستید می‌توانید لغو کنید.',subscribe:'ثبت نام',subbed:'تشکر. برای تأیید، ایمیل خود را ببینید.',badEmail:'لطفاً ایمیل خود را بنویسید.',locked:'وای‌فای پس از ویدیو باز می‌شود',newsOff:'ثبت نام خبرنامه به زودی فعال می‌شود.'}};
 for(const k in X)Object.assign(T[k],X[k]);
 function detect(){
   const q=new URLSearchParams(location.search).get('lang'); if(T[q])return q;
@@ -197,7 +200,7 @@ function apply(){
   $('#pick').setAttribute('aria-label',t('choose'));
   groups();label();
   if(!$('#p-msg').hidden)loadMsg();
-  if(!$('#p-news').hidden)loadNews();
+  const ns=$('#p-news .status');if(ns.dataset.k)ns.textContent=t(ns.dataset.k);
 }
 function groups(){
   const g=group||lang;
@@ -221,15 +224,27 @@ function loadTally(sel,id,keys){
   f.dataset.src=src;f.src=src;
 }
 const loadMsg=()=>loadTally('#tally',C.tallyForm,['ln','lc','lm','lt']);
-const loadNews=()=>loadTally('#tally-news',C.newsForm,['le','lt']);
 // Tally tells the page how tall the form is
 addEventListener('message',e=>{
   if(e.origin!=='https://tally.so'||typeof e.data!=='string')return;
   try{const m=JSON.parse(e.data),x=m.payload&&m.payload.height;const f=[...document.querySelectorAll('.panel iframe')].find(f=>f.contentWindow===e.source);if(f&&/Height|Resize/i.test(m.event)&&x>80)f.height=x;}catch(_){}
 });
-for(const [b,p,load] of [['#b-msg','#p-msg',loadMsg],['#b-news','#p-news',loadNews]]){
-  $(b).onclick=()=>{const x=$(p);x.hidden=!x.hidden;$(b).setAttribute('aria-expanded',String(!x.hidden));if(!x.hidden)load();};
-}
+$('#b-msg').onclick=()=>{const x=$('#p-msg');x.hidden=!x.hidden;$('#b-msg').setAttribute('aria-expanded',String(!x.hidden));if(!x.hidden)loadMsg();};
+$('#b-news').onclick=()=>{const x=$('#p-news');x.hidden=!x.hidden;$('#b-news').setAttribute('aria-expanded',String(!x.hidden));};
+// sends the address straight to the MailerLite newsletter form (double opt-in)
+$('#p-news').onsubmit=async e=>{
+  e.preventDefault();
+  const form=$('#p-news'),f=$('#email'),s=form.querySelector('.status'),btn=form.querySelector('button'),say=k=>{s.dataset.k=k;s.textContent=k?t(k):'';};
+  if(!f.value.trim()||!f.checkValidity())return say('badEmail');
+  btn.disabled=true;say('');
+  try{
+    const body=new URLSearchParams({'fields[email]':f.value.trim(),'ml-submit':'1',anticsrf:'true'});
+    const r=await fetch(C.newsletter,{method:'POST',body}), j=await r.json();
+    if(j.success){form.reset();say('subbed');}
+    else say(j.errors&&j.errors.fields&&j.errors.fields.email?'badEmail':'fail');
+  }catch(_){say('fail');}
+  btn.disabled=false;
+};
 Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.l=k;b.textContent=T[k].n;b.lang=tag(k);
   b.onclick=()=>{if(k===lang)return;lang=k;group=null;close();apply();card();};$('.langs').append(b);});
 $('#go').onclick=()=>{

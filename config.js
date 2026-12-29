@@ -16,8 +16,8 @@ window.PORTAL_CONFIG = {
   },
   // Messages: Tally form that emails info@islamicfamily.ca
   tallyForm: "jeLPG9",
-  // Newsletter: Tally form that emails each sign-up to info@islamicfamily.ca
-  newsForm: "rDVPXM",
+  // Newsletter: MailerLite form "Newsletter Sign Up 2024" (IslamicFamily Newsletter list, double opt-in)
+  newsletter: "https://assets.mailerlite.com/jsonp/714092/forms/138585328623551667/subscribe",
   // Router sign-in address, if the Wi-Fi equipment provides one
   grantUrl: ""
 };
