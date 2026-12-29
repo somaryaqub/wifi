@@ -249,8 +249,7 @@ Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='butt
   b.onclick=()=>{if(k===lang)return;lang=k;group=null;close();apply();card();};$('.langs').append(b);});
 $('#go').onclick=()=>{
   if(C.grantUrl){const u=new URL(C.grantUrl,location.href);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));location.href=u.href;return;}
-  if(location.protocol==='http:'){location.href='/connected/?lang='+lang;return;}
-  done=true;label();
+  location.href='http://wifi.islamicfamily.ca/connected/?lang='+lang+'&t='+Date.now();
 };
 apply();card();label();
 })();
