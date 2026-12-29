@@ -73,7 +73,8 @@ footer a{color:#FAFAF2}
 @keyframes ripple{0%{opacity:0;transform:scale(.2)}15%{opacity:.13}100%{opacity:0;transform:scale(4.4)}}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){*,#water path{animation:none!important}}
-#tally{display:block;border:0;background:transparent;color-scheme:light}
+#tally{display:block;border:0;background:transparent}
+iframe{color-scheme:light}
 </style>
 </head>
 <body>
@@ -226,7 +227,13 @@ $('#b-news').onclick=()=>{
     s.onerror=()=>{window.ml=null;s.remove();location.href='https://www.islamicfamily.ca/';};
     document.head.append(s);window.ml('account',C.newsletter.account);
   }
-  window.ml('show',C.newsletter.form,true);
+  // the first 'show' is dropped if the form list is still loading, so repeat until it opens
+  let n=0;
+  (function open(){
+    if(document.querySelector('body>iframe'))return;
+    window.ml&&window.ml('show',C.newsletter.form,true);
+    if(++n<10)setTimeout(open,800);
+  })();
 };
 Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.l=k;b.textContent=T[k].n;b.lang=tag(k);
   b.onclick=()=>{if(k===lang)return;lang=k;group=null;close();apply();card();};$('.langs').append(b);});
