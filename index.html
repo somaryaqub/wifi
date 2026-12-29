@@ -159,7 +159,7 @@ const t=k=>T[lang][k];
 const tag=k=>k==='prs'?'fa-AF':k;
 
 function unlock(){watched=true;label();}
-function label(){const g=$('#go');$('#lock').hidden=watched;g.hidden=!watched;g.disabled=done;g.className=done?'':'primary';g.textContent=done?t('done'):t('go');}
+function label(){const g=$('#go');$('#lock').hidden=true;g.hidden=false;g.disabled=done;g.className=watched&&!done?'primary':'';g.textContent=done?t('done'):t('go');}
 
 function card(){
   clearInterval(timer);
@@ -169,11 +169,11 @@ function card(){
   video=null;
   const src=C.videos&&C.videos[lang], mine=lang;
   if(src){
-    const v=document.createElement('video'); let far=0;
+    const v=document.createElement('video');
     v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('controlslist','nodownload noplaybackrate');
     v.onloadedmetadata=()=>{if(mine===lang)video=v;};
-    v.ontimeupdate=()=>{if(!v.seeking)far=Math.max(far,v.currentTime);};
-    v.onseeking=()=>{if(!watched&&v.currentTime>far+1)v.currentTime=far;};
+    
+    
     v.onended=unlock;
     v.src=src;
   }
@@ -248,11 +248,10 @@ $('#p-news').onsubmit=async e=>{
 Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.l=k;b.textContent=T[k].n;b.lang=tag(k);
   b.onclick=()=>{if(k===lang)return;lang=k;group=null;close();apply();card();};$('.langs').append(b);});
 $('#go').onclick=()=>{
-  if(!watched)return;
   if(C.grantUrl){const u=new URL(C.grantUrl,location.href);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));location.href=u.href;return;}
   done=true;label();
 };
-apply();card();
+apply();card();label();
 })();
 </script>
 </body>
